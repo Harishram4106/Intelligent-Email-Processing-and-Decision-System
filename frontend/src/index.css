@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    color-scheme: light;
+    --scrollbar-bg: #f5f7fb;
+    --scrollbar-thumb: #d1d5db;
+  }
+
+  html { height: 100%; font-family: 'Inter', system-ui, sans-serif; }
+
+  body {
+    @apply bg-canvas text-textPrimary antialiased;
+    min-height: 100%;
+    margin: 0;
+  }
+
+  ::-webkit-scrollbar         { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track   { background: var(--scrollbar-bg); }
+  ::-webkit-scrollbar-thumb   { background: var(--scrollbar-thumb); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+}

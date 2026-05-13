@@ -1,0 +1,77 @@
+[
+  {
+    "name": "Order Status Test",
+    "input": {
+      "subject": "Where is my order?",
+      "sender": "customer@example.com",
+      "body": "Hi, I placed order #1234 last week but it hasn't arrived. Where is it?",
+      "thread_context": []
+    },
+    "expected": {
+      "category": "Order Status",
+      "entities": {
+        "order_id": "1234"
+      }
+    }
+  },
+  {
+    "name": "Delivery Issue Test",
+    "input": {
+      "subject": "Late delivery",
+      "sender": "customer2@example.com",
+      "body": "My package with tracking XYZ-999 is 3 days late. It's a late delivery.",
+      "thread_context": []
+    },
+    "expected": {
+      "category": "Delivery Delay",
+      "entities": {
+        "tracking_number": "XYZ-999",
+        "issue_type": "late delivery"
+      }
+    }
+  },
+  {
+    "name": "Refund Request Test",
+    "input": {
+      "subject": "Need a refund",
+      "sender": "customer3@example.com",
+      "body": "The shoes I bought (Order #556) were the wrong size. I want a refund.",
+      "thread_context": []
+    },
+    "expected": {
+      "category": "Complaint",
+      "entities": {
+        "order_id": "556",
+        "request_type": "refund"
+      }
+    }
+  },
+  {
+    "name": "Product Query Test",
+    "input": {
+      "subject": "Stock check",
+      "sender": "customer4@example.com",
+      "body": "Do you have the 'SuperWidget 2000' in stock?",
+      "thread_context": []
+    },
+    "expected": {
+      "category": "Product/Price Query",
+      "entities": {
+        "product_name": "SuperWidget 2000",
+        "request_type": "inquiry"
+      }
+    }
+  },
+  {
+    "name": "Empty Fields Test",
+    "input": {
+      "subject": "Hello",
+      "sender": "random@example.com",
+      "body": "Just saying hi.",
+      "thread_context": []
+    },
+    "expected": {
+      "category": "Others"
+    }
+  }
+]

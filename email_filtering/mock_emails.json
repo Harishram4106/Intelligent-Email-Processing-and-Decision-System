@@ -1,0 +1,158 @@
+[
+  {
+    "body": "Where is my order #1234? I placed it last week and need an update.",
+    "subject": "Order status request",
+    "sender": "buyer@example.com",
+    "thread_context": ["Customer placed order last week.", "No shipment confirmation sent yet."]
+  },
+  {
+    "body": "Can you confirm shipping date for order #A-9981?",
+    "subject": "Shipping date",
+    "sender": "client1@example.com",
+    "thread_context": []
+  },
+  {
+    "body": "Please share the invoice for payment against INV-7781 for $450.",
+    "subject": "Invoice copy needed",
+    "sender": "accounts@supplierco.com",
+    "thread_context": ["Supplier asked for payment timeline yesterday."]
+  },
+  {
+    "body": "We need invoice INV-2210 reissued urgently.",
+    "subject": "Invoice reissue",
+    "sender": "finance@client.com",
+    "thread_context": []
+  },
+  {
+    "body": "Payment of $1200 was processed yesterday, please confirm receipt.",
+    "subject": "Payment confirmation",
+    "sender": "ap@buyer.com",
+    "thread_context": ["Wire transfer initiated 2026-04-26."]
+  },
+  {
+    "body": "The delivery due on 2026-04-25 still has not arrived and this is causing issues.",
+    "subject": "Delayed delivery",
+    "sender": "ops@client.com",
+    "thread_context": ["Shipment was promised by end of day.", "Customer is waiting for revised ETA."]
+  },
+  {
+    "body": "Shipment from Acme Corp is 5 days late. Please advise.",
+    "subject": "Late shipment",
+    "sender": "warehouse@client.com",
+    "thread_context": []
+  },
+  {
+    "body": "I am very unhappy with the service quality this month.",
+    "subject": "Complaint",
+    "sender": "angry@client.com",
+    "thread_context": []
+  },
+  {
+    "body": "The product I received was damaged and unusable.",
+    "subject": "Damaged product complaint",
+    "sender": "buyer2@client.com",
+    "thread_context": ["Order received 2026-04-20."]
+  },
+  {
+    "body": "Could you share pricing for SKU-5567 in bulk quantities?",
+    "subject": "Pricing inquiry",
+    "sender": "procurement@buyer.com",
+    "thread_context": []
+  },
+  {
+    "body": "Do you have the X200 model in stock and what is the price?",
+    "subject": "Product query",
+    "sender": "shopper@example.com",
+    "thread_context": []
+  },
+  {
+    "body": "Thanks for your help last week!",
+    "subject": "Thanks",
+    "sender": "friend@client.com",
+    "thread_context": []
+  },
+  {
+    "body": "Hi team, just checking in.",
+    "subject": "Hello",
+    "sender": "random@client.com",
+    "thread_context": []
+  },
+  {
+    "body": "Where is my order? Also, please send invoice for last month.",
+    "subject": "Order and invoice",
+    "sender": "mixed@client.com",
+    "thread_context": ["Order placed 2026-04-10."]
+  },
+  {
+    "body": "Order #7781 has not been delivered and I want a refund.",
+    "subject": "Refund request",
+    "sender": "unhappy@client.com",
+    "thread_context": []
+  },
+  {
+    "body": "Please confirm status.",
+    "subject": "Status",
+    "sender": "vague@client.com",
+    "thread_context": []
+  },
+  {
+    "body": "Invoice for $300 from SupplierX is overdue.",
+    "subject": "Overdue invoice",
+    "sender": "ap@buyer.com",
+    "thread_context": ["Reminder sent last week."]
+  },
+  {
+    "body": "Delivery for order #5521 from Acme was promised on 2026-04-22 but never arrived.",
+    "subject": "Missing delivery",
+    "sender": "ops2@client.com",
+    "thread_context": []
+  },
+  {
+    "body": "Can you tell me more about your services?",
+    "subject": "Services",
+    "sender": "lead@example.com",
+    "thread_context": []
+  },
+  {
+    "body": "URGENT: Where is order #ORD-9991 placed last Monday?",
+    "subject": "Urgent order status",
+    "sender": "vip@client.com",
+    "thread_context": ["Customer is a VIP account."]
+  },
+  {
+    "body": "Please process invoice INV-3344 amount $980 by Friday.",
+    "subject": "Invoice payment",
+    "sender": "finance2@supplier.com",
+    "thread_context": []
+  },
+  {
+    "body": "I want to escalate the delay in shipment from Globex.",
+    "subject": "Escalation",
+    "sender": "manager@client.com",
+    "thread_context": ["Shipment from Globex pending 7 days."]
+  },
+  {
+    "body": "We transferred $12,000 via NEFT on April 28 (ref: TXN-88210). Please confirm receipt and update our account.",
+    "subject": "Payment confirmation required",
+    "sender": "finance@company.com",
+    "thread_context": ["Wire transfer initiated by finance team."]
+  },
+  {
+    "body": "Please send us invoice INV-2024-089 for the April order. We need it for our quarterly audit.",
+    "subject": "Invoice INV-2024-089 needed",
+    "sender": "accounts@supplier.com",
+    "thread_context": []
+  },
+  {
+    "body": "Where is my order #ORD-7823? I placed it 6 days ago and haven't received any tracking update.",
+    "subject": "Order status #ORD-7823",
+    "sender": "buyer@gmail.com",
+    "thread_context": ["Order placed April 23."]
+  },
+  {
+    "body": "I am requesting a refund of $350 for order #ORD-3344. The product arrived damaged.",
+    "subject": "Refund request — damaged product",
+    "sender": "customer@gmail.com",
+    "thread_context": []
+  }
+]

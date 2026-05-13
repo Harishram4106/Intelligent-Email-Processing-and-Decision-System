@@ -1,0 +1,20 @@
+{
+  "ORD-272727": {
+    "status": "Shipped",
+    "estimated_delivery": "May 3, 2026",
+    "tracking_number": "TRK98237423",
+    "carrier": "Delhivery"
+  },
+  "ORD-123456": {
+    "status": "Out for Delivery",
+    "estimated_delivery": "Today",
+    "tracking_number": "TRK11122233",
+    "carrier": "BlueDart"
+  },
+  "ORD-999888": {
+    "status": "Processing",
+    "estimated_delivery": "May 5, 2026",
+    "tracking_number": null,
+    "carrier": null
+  }
+}

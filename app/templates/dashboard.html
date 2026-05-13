@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Email Automation Dashboard</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #1a1d27; --border: #2a2d3e;
+    --accent: #6c63ff; --accent2: #00d4aa;
+    --text: #e2e8f0; --muted: #718096;
+    --auto: #00d4aa; --manual: #f6ad55; --failed: #fc8181; --fetch: #90cdf4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; font-size: 14px; }
+  a { color: inherit; text-decoration: none; }
+
+  /* Layout */
+  .shell { max-width: 1400px; margin: 0 auto; padding: 24px 20px; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+  header h1 { font-size: 22px; font-weight: 700; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  header span { color: var(--muted); font-size: 12px; }
+
+  /* Metrics */
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 14px; margin-bottom: 28px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+  .card .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+  .card .value { font-size: 28px; font-weight: 700; }
+  .card .value.green { color: var(--auto); }
+  .card .value.orange { color: var(--manual); }
+  .card .value.purple { color: var(--accent); }
+
+  /* Filters */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .filters a { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border); color: var(--muted); font-size: 12px; font-weight: 500; transition: all .2s; }
+  .filters a:hover { border-color: var(--accent); color: var(--text); }
+  .filters a.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* Table */
+  .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; }
+  thead th { background: #13151f; padding: 12px 16px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1px solid var(--border); }
+  tbody tr { border-bottom: 1px solid var(--border); cursor: pointer; transition: background .15s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #21243a; }
+  td { padding: 12px 16px; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  td.sender { font-weight: 500; }
+  .empty { text-align: center; padding: 48px; color: var(--muted); }
+
+  /* Status badges */
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+  .badge-auto_sent    { background: #0d3b33; color: var(--auto); }
+  .badge-manual_queue { background: #3b2a0d; color: var(--manual); }
+  .badge-failed       { background: #3b0d0d; color: var(--failed); }
+  .badge-fetched      { background: #0d1f3b; color: var(--fetch); }
+  .badge-processing   { background: #1e1e3b; color: var(--accent); }
+
+  /* Modal */
+  .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.7); z-index: 50; align-items: center; justify-content: center; }
+  .overlay.open { display: flex; }
+  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; width: 700px; max-width: 95vw; max-height: 88vh; overflow-y: auto; padding: 28px; position: relative; }
+  .modal-close { position: absolute; top: 16px; right: 18px; background: none; border: none; color: var(--muted); font-size: 22px; cursor: pointer; line-height: 1; }
+  .modal-close:hover { color: var(--text); }
+  .modal h2 { font-size: 16px; font-weight: 700; margin-bottom: 18px; padding-right: 28px; }
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+  .meta-item .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .meta-item .v { margin-top: 3px; font-weight: 500; word-break: break-all; }
+  .section-title { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 16px 0 8px; }
+  .body-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px; font-size: 13px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; max-height: 220px; overflow-y: auto; }
+  .entities-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px; font-family: monospace; font-size: 12px; white-space: pre-wrap; }
+
+  /* Reply form */
+  .reply-form { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 18px; }
+  .reply-form h3 { font-size: 13px; font-weight: 600; margin-bottom: 10px; color: var(--manual); }
+  .reply-form textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; color: var(--text); padding: 12px; font-size: 13px; font-family: inherit; resize: vertical; min-height: 100px; outline: none; }
+  .reply-form textarea:focus { border-color: var(--accent); }
+  .btn { margin-top: 10px; padding: 9px 22px; border-radius: 8px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; background: var(--accent); color: #fff; transition: opacity .2s; }
+  .btn:hover { opacity: .85; }
+  .btn-danger { background: var(--failed); }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header>
+    <h1>⚡ Email Automation Dashboard</h1>
+    <span>{{ metrics.total }} total emails</span>
+  </header>
+
+  <!-- Metrics -->
+  <div class="metrics">
+    <div class="card">
+      <div class="label">Automation Rate</div>
+      <div class="value green">{{ metrics.automation_rate }}%</div>
+    </div>
+    <div class="card">
+      <div class="label">Auto Sent</div>
+      <div class="value green">{{ metrics.auto_sent }}</div>
+    </div>
+    <div class="card">
+      <div class="label">Pending Manual</div>
+      <div class="value orange">{{ metrics.manual_queue }}</div>
+    </div>
+    <div class="card">
+      <div class="label">Failed</div>
+      <div class="value" style="color:var(--failed)">{{ metrics.failed }}</div>
+    </div>
+    <div class="card">
+      <div class="label">Avg Confidence</div>
+      <div class="value purple">{{ "%.0f"|format(metrics.avg_confidence * 100) }}%</div>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters">
+    {% for f in filters %}
+    <a href="/dashboard?filter={{ f }}" class="{% if f == active_filter %}active{% endif %}">{{ f.replace('_',' ') }}</a>
+    {% endfor %}
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Sender</th>
+          <th>Subject</th>
+          <th>Category</th>
+          <th>Routing</th>
+          <th>Confidence</th>
+          <th>Status</th>
+          <th>Timestamp</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if emails %}
+          {% for e in emails %}
+          <tr onclick="openModal('{{ e.email_id }}')">
+            <td class="sender">{{ e.sender | truncate(32, true) }}</td>
+            <td>{{ (e.subject or '(no subject)') | truncate(50, true) }}</td>
+            <td>{{ e.category or '—' }}</td>
+            <td>
+              {% if e.routing_type == 'payment_transaction' %}
+                <span class="badge" style="background:#3b1a0d;color:#f6ad55">Payment — manual</span>
+              {% elif e.routing_type == 'db_query' %}
+                <span class="badge" style="background:#1a0d3b;color:#b794f4">DB reply</span>
+              {% elif e.routing_type == 'invoice_request' %}
+                <span class="badge" style="background:#1a0d2b;color:#f687b3">Invoice reply</span>
+              {% elif e.routing_type == 'general_reply' %}
+                <span class="badge" style="background:#0d2b1a;color:#68d391">AI reply</span>
+              {% elif e.routing_type == 'manual_review' %}
+                <span class="badge" style="background:#2b1a0d;color:#fbd38d">Manual review</span>
+              {% else %}
+                <span style="color:var(--muted)">—</span>
+              {% endif %}
+            </td>
+            <td>{% if e.confidence %}{{ "%.0f"|format(e.confidence|float * 100) }}%{% else %}—{% endif %}</td>
+            <td><span class="badge badge-{{ e.status.value }}">{{ e.status.value.replace('_',' ') }}</span></td>
+            <td>{{ e.created_at.strftime('%Y-%m-%d %H:%M') if e.created_at else '—' }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="6" class="empty">No emails found for this filter.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- Modal Overlay -->
+<div class="overlay" id="overlay" onclick="closeOnOverlay(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h2 id="modal-subject">Loading…</h2>
+
+    <div class="meta-grid">
+      <div class="meta-item"><div class="k">From</div><div class="v" id="m-sender"></div></div>
+      <div class="meta-item"><div class="k">Status</div><div class="v" id="m-status"></div></div>
+      <div class="meta-item"><div class="k">Category</div><div class="v" id="m-category"></div></div>
+      <div class="meta-item"><div class="k">Confidence</div><div class="v" id="m-confidence"></div></div>
+      <div class="meta-item"><div class="k">Thread ID</div><div class="v" id="m-thread"></div></div>
+      <div class="meta-item"><div class="k">Received</div><div class="v" id="m-time"></div></div>
+    </div>
+
+    <div class="section-title">Decision Reason</div>
+    <div class="body-box" id="m-reason" style="max-height:60px"></div>
+
+    <div class="section-title">Body</div>
+    <div class="body-box" id="m-body"></div>
+
+    <div class="section-title">Entities</div>
+    <div class="entities-box" id="m-entities"></div>
+
+    <div class="section-title" id="m-err-label" style="display:none; color:var(--failed)">Error</div>
+    <div class="body-box" id="m-error" style="display:none; color:var(--failed); max-height:60px"></div>
+
+    <div id="payment-alert" style="display:none; margin-top:20px; border:1px solid #f6ad55; border-radius:8px; padding:14px; background:#3b1a0d;">
+      <div style="color:#f6ad55; font-weight:600; font-size:13px; margin-bottom:6px;">
+        ⚠ Payment transaction — manual review required
+      </div>
+      <div style="color:#e2d9c5; font-size:12px; line-height:1.6;">
+        This email involves a financial transaction. The AI system is blocked from
+        auto-replying to payment-related emails. A human agent must review and respond.
+      </div>
+    </div>
+
+    <!-- Manual reply (shown only for manual_queue) -->
+    <div class="reply-form" id="reply-section" style="display:none">
+      <h3>✍️ Send Manual Reply</h3>
+      <form id="reply-form" method="post">
+        <textarea name="reply_body" placeholder="Type your reply here…"></textarea>
+        <button type="submit" class="btn">Send Reply</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentId = null;
+
+  async function openModal(emailId) {
+    currentId = emailId;
+    document.getElementById('overlay').classList.add('open');
+    document.getElementById('modal-subject').textContent = 'Loading…';
+
+    const res  = await fetch(`/dashboard/email/${emailId}`);
+    const data = await res.json();
+
+    document.getElementById('modal-subject').textContent  = data.subject || '(no subject)';
+    document.getElementById('m-sender').textContent       = data.sender  || '—';
+    document.getElementById('m-thread').textContent       = data.thread_id || '—';
+    document.getElementById('m-category').textContent     = data.category || '—';
+    document.getElementById('m-status').innerHTML         = `<span class="badge badge-${data.status}">${(data.status||'').replace(/_/g,' ')}</span>`;
+    document.getElementById('m-time').textContent         = data.created_at ? new Date(data.created_at).toLocaleString() : '—';
+    document.getElementById('m-confidence').textContent   = data.confidence ? (parseFloat(data.confidence)*100).toFixed(0)+'%' : '—';
+    document.getElementById('m-reason').textContent       = data.decision_reason || '—';
+    document.getElementById('m-body').textContent         = data.body || '(empty)';
+    document.getElementById('m-entities').textContent     = JSON.stringify(data.entities, null, 2) || '{}';
+
+    const errLabel = document.getElementById('m-err-label');
+    const errBox   = document.getElementById('m-error');
+    if (data.error_message) {
+      errLabel.style.display = ''; errBox.style.display = '';
+      errBox.textContent = data.error_message;
+    } else {
+      errLabel.style.display = 'none'; errBox.style.display = 'none';
+    }
+
+    const replySection   = document.getElementById('reply-section');
+    const paymentAlert   = document.getElementById('payment-alert');
+    const isPaymentBlock = data.routing_type === 'payment_transaction';
+
+    // Show payment alert if this is a blocked payment transaction
+    paymentAlert.style.display = isPaymentBlock ? '' : 'none';
+
+    // Show reply form for manual_queue BUT NOT for payment transactions
+    if (data.status === 'manual_queue' && !isPaymentBlock) {
+      replySection.style.display = '';
+      document.getElementById('reply-form').action = `/dashboard/reply/${emailId}`;
+    } else {
+      replySection.style.display = 'none';
+    }
+  }
+
+  function closeModal() {
+    document.getElementById('overlay').classList.remove('open');
+    currentId = null;
+  }
+
+  function closeOnOverlay(e) {
+    if (e.target === document.getElementById('overlay')) closeModal();
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>

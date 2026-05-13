@@ -1,0 +1,29 @@
+[
+  {
+    "email_id": "mock_001",
+    "thread_id": "thread_mock_001",
+    "sender": "alice@example.com",
+    "subject": "Invoice #1042 for April",
+    "body": "Hi, please find attached the invoice for April services totalling $1,200. Payment due by May 5th.",
+    "thread_context": []
+  },
+  {
+    "email_id": "mock_002",
+    "thread_id": "thread_mock_002",
+    "sender": "bob@example.com",
+    "subject": "Order Status - ORD-9981",
+    "body": "Hello, I placed an order last week (ORD-9981) and haven't received a shipping update yet. Could you help?",
+    "thread_context": [
+      "Hi, I placed order ORD-9981 on April 20th.",
+      "Thanks, we are processing your order."
+    ]
+  },
+  {
+    "email_id": "mock_003",
+    "thread_id": "thread_mock_003",
+    "sender": "carol@example.com",
+    "subject": "Complaint about delivery",
+    "body": "My package arrived damaged. I am very unhappy with the condition of the goods.",
+    "thread_context": []
+  }
+]
